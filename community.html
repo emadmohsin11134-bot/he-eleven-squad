@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - The Eleven Squad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="sidebar-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="logo-text">The Eleven Squad</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+            <a href="planner.html" class="nav-item"><i class="fas fa-calendar"></i><span>Planner</span></a>
+            <a href="backlog.html" class="nav-item"><i class="fas fa-tasks"></i><span>Backlog</span></a>
+            <a href="notes.html" class="nav-item"><i class="fas fa-sticky-note"></i><span>Notes</span></a>
+            <a href="community.html" class="nav-item active"><i class="fas fa-users"></i><span>Community</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+            <button id="logoutBtn" class="nav-item"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-navbar">
+            <div class="top-navbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            </div>
+            <div class="top-navbar-right">
+                <div class="user-profile"><div class="user-avatar"><i class="fas fa-user"></i></div><span>User</span></div>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <div class="card" style="text-align: center; padding: 4rem;">
+                <i class="fas fa-users" style="font-size: 5rem; color: #f59e0b; margin-bottom: 1.5rem;"></i>
+                <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Study Community</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Connect with fellow students here!</p>
+                <a href="dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
