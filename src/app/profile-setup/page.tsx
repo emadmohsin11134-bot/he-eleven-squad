@@ -128,7 +128,7 @@ const ProfileSetupPage = () => {
       router.push("/login");
     }
 
-    if (profile?.onboarding_completed) {
+    if (profile) {
       router.push("/dashboard");
     }
 
@@ -137,17 +137,17 @@ const ProfileSetupPage = () => {
         ...prev,
         fullName: profile.full_name || "",
         username: profile.username || "",
-        displayName: profile.display_name || "",
+        displayName: profile.full_name || "",
         avatarUrl: profile.avatar_url || "",
-        gender: profile.gender || "",
-        dateOfBirth: profile.date_of_birth || "",
-        country: profile.country || "",
-        state: profile.state || "",
-        city: profile.city || "",
+        gender: "",
+        dateOfBirth: "",
+        country: "",
+        state: "",
+        city: "",
         targetExam: profile.target_exam || "",
-        currentClass: profile.current_class || "",
+        currentClass: "",
         targetYear: profile.target_year || 2027,
-        schoolCoaching: profile.school_coaching || "",
+        schoolCoaching: "",
       }));
     }
   }, [user, profile, loading, router]);
@@ -217,7 +217,6 @@ const ProfileSetupPage = () => {
         current_class: data.currentClass,
         target_year: data.targetYear,
         school_coaching: data.schoolCoaching || null,
-        onboarding_completed: true,
       };
 
       const { error: profileError } = await supabase

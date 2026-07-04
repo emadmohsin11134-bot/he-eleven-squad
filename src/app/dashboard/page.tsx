@@ -358,7 +358,13 @@ const DashboardPage = () => {
                               {task.completed && <CheckCircle2 className="w-4 h-4" />}
                             </button>
                             <div className="flex-1">
-                              <h4 className={`font-medium ${task.completed ? 'line-through text-slate-500' : ''}>{task.title}</h4>
+                              <h4
+  className={`font-medium ${
+    task.completed ? "line-through text-slate-500" : ""
+  }`}
+>
+  {task.title}
+</h4>
                               <div className="flex items-center gap-4 text-sm text-slate-400 mt-1">
                                 <span>{task.subject}</span>
                                 <span>•</span>
@@ -448,7 +454,7 @@ const DashboardPage = () => {
                     <div className="text-4xl font-mono font-bold">{formatDuration(timerSeconds)}</div>
                     <div className="flex justify-center gap-3">
                       <Button onClick={() => setTimerActive(!timerActive)} variant={timerActive ? "secondary" : "default"}>
-                        {timerActive ? <Pause className="w-4 h-4 mr-2" : <Play className="w-4 h-4 mr-2" />}
+                        {timerActive ? <Pause className="w-4 h-4 mr-2" /> : <Play className="w-4 h-4 mr-2" />}
                         {timerActive ? "Pause" : "Start"}
                       </Button>
                       <Button variant="secondary" onClick={() => setTimerSeconds(0)}>

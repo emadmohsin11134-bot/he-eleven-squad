@@ -56,8 +56,13 @@ export default function VerifyEmailPage() {
   const handleResendEmail = async () => {
     setResending(true);
     try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
       const { error } = await supabase.auth.resend({
         type: "signup",
+        email: user?.email || "",
       });
 
       if (error) throw error;
